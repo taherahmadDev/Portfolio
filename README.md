@@ -30,7 +30,17 @@ npm run build
 
 ## Configuration
 
-Copy `.env.example` to `.env.local` if you want to configure the public site URL or add a confirmed contact email. No email address is currently published.
+Copy `.env.example` to `.env.local` if you want to configure the public site URL or add a confirmed contact email.
+
+| Variable | Required | Purpose | Example |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical URL used for metadata, sitemap, and robots. Falls back to Vercel's production URL, then `http://localhost:3000`. | `https://your-domain.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | When set, a `mailto:` link is shown in the contact section. | `name@example.com` |
+
+## Assets
+
+- Portrait: `public/images/taher-ahmad.png` (hero image and social preview).
+- CV: `public/Taher-Ahmad-CV.pdf` (linked from the header, hero, and contact section). Replace the file with the same name to update it.
 
 ## Deployment
 

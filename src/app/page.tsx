@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2, Layers3, Workflow } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2, Download, FileText, Layers3, Mail, Workflow } from "lucide-react";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
+import { site } from "@/data/site";
 
 const capabilities = [
   { icon: Code2, title: "Frontend Engineering", text: "Responsive interfaces, component systems, and maintainable React applications." },
@@ -18,26 +20,41 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="header-link" href="https://github.com/taherahmadDev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
+        <div className="header-actions">
+          <a className="header-link" href={site.cvPath} target="_blank" rel="noopener" aria-label="Open CV (PDF)">CV <FileText size={15} aria-hidden="true" /></a>
+          <a className="header-link" href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
       </header>
 
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER · WEB & ENTERPRISE</p>
+          <p className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER · WEB &amp; ENTERPRISE</p>
           <h1>Building digital products with <span>clarity</span> and purpose.</h1>
           <p className="hero-description">I&apos;m Taher Ahmad, a developer focused on frontend engineering and full-stack application development. I turn complex requirements into structured, usable software.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#work">Explore selected work <ArrowDown size={17} /></a>
-            <a className="button button-secondary" href="https://www.linkedin.com/in/taher-ahmad-72787396/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={17} /></a>
+            <a className="button button-primary" href="#work">Explore selected work <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className="button button-secondary" href={site.cvPath} download>Download CV <Download size={17} aria-hidden="true" /></a>
+            <a className="button button-secondary" href={site.linkedinUrl} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
           <div className="hero-meta"><span>Based in Yemen</span><span className="meta-divider" /><span>Frontend · Full Stack</span></div>
         </div>
-        <div className="hero-art" aria-label="Abstract geometric composition">
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-core">TA<span>.</span></div>
-          <div className="art-label label-top">BUILD / 01</div><div className="art-label label-bottom">THINK · SHIP · REFINE</div>
-          <div className="art-cross cross-one" /><div className="art-cross cross-two" />
+        <div className="hero-art">
+          <div className="art-orbit orbit-one" aria-hidden="true" /><div className="art-orbit orbit-two" aria-hidden="true" />
+          <div className="portrait-frame">
+            <Image
+              className="portrait"
+              src={site.portrait.src}
+              alt={site.portrait.alt}
+              width={site.portrait.width}
+              height={site.portrait.height}
+              sizes="(max-width: 650px) 200px, 280px"
+              preload
+            />
+          </div>
+          <div className="art-label label-top" aria-hidden="true">BUILD / 01</div><div className="art-label label-bottom" aria-hidden="true">THINK · SHIP · REFINE</div>
+          <div className="art-cross cross-one" aria-hidden="true" /><div className="art-cross cross-two" aria-hidden="true" />
         </div>
-        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
+        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
       </section>
 
       <section className="about-section section-wrap" id="about">
@@ -47,7 +64,7 @@ export default function Home() {
           <p>My work spans modern frontend applications and full-stack systems. I enjoy shaping clear interfaces, connecting them to reliable APIs, and organizing codebases so teams can build and maintain products with confidence.</p>
           <div className="capability-grid">
             {capabilities.map(({ icon: Icon, title, text }) => (
-              <article className="capability" key={title}><Icon size={21} /><h3>{title}</h3><p>{text}</p></article>
+              <article className="capability" key={title}><Icon size={21} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
         </div>
@@ -60,15 +77,21 @@ export default function Home() {
         <div className="contact-content">
           <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
           <h2>Let&apos;s build something <span>meaningful.</span></h2>
-          <p className="contact-description">For professional conversations and project inquiries, connect through LinkedIn or GitHub.</p>
+          <p className="contact-description">
+            For professional conversations and project inquiries, {site.contactEmail ? "email me or connect" : "connect"} through LinkedIn or GitHub. My full experience is in the CV.
+          </p>
           <div className="contact-links">
-            <a href="https://www.linkedin.com/in/taher-ahmad-72787396/" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} /></a>
-            <a href="https://github.com/taherahmadDev" target="_blank" rel="noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={16} /></a>
+            {site.contactEmail && (
+              <a href={`mailto:${site.contactEmail}`}><Mail size={18} aria-hidden="true" /> {site.contactEmail}</a>
+            )}
+            <a href={site.linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href={site.githubUrl} target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href={site.cvPath} download><Download size={18} aria-hidden="true" /> Download CV</a>
           </div>
         </div>
       </section>
 
-      <footer className="site-footer"><Link href="/" className="wordmark">TA<span>.</span></Link><span>© {new Date().getFullYear()} Taher Ahmad</span><span>Designed & built with Next.js</span></footer>
+      <footer className="site-footer"><Link href="/" className="wordmark">TA<span>.</span></Link><span>© {new Date().getFullYear()} Taher Ahmad</span><span>Designed &amp; built with Next.js</span></footer>
     </main>
   );
 }

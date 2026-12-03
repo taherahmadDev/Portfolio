@@ -2,14 +2,28 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import { projects } from "@/data/projects";
 
-const filters = ["All", "Full Development", "Frontend Development", "Team Contribution"];
+const filters = ["All", "Full Development", "Frontend Development", "Team Contribution"] as const;
+type Filter = (typeof filters)[number];
+
+const roleTone: Record<string, string> = {
+  "Full Development": "tone-full",
+  "Frontend Development": "tone-frontend",
+  "Team Contribution": "tone-team",
+};
 
 export function ProjectExplorer() {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
+
+  const counts = useMemo(() => {
+    const result: Record<string, number> = { All: projects.length };
+    for (const project of projects) result[project.role] = (result[project.role] ?? 0) + 1;
+    return result;
+  }, []);
 
   const visibleProjects = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -20,51 +34,90 @@ export function ProjectExplorer() {
     });
   }, [filter, query]);
 
-  return (
-    <section className="work-section" id="work">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">SELECTED WORK</p>
-          <h2>Projects built with purpose.</h2>
-        </div>
-        <p className="section-intro">A selection of product and enterprise work across frontend and full-stack development.</p>
-      </div>
+  const resetFilters = () => {
+    setFilter("All");
+    setQuery("");
+  };
 
+  return (
+    <>
       <div className="project-controls">
-        <div className="filter-list" aria-label="Filter projects">
+        <div className="filter-list" role="group" aria-label="Filter projects by role">
           {filters.map((item) => (
-            <button key={item} className={filter === item ? "filter-chip active" : "filter-chip"} onClick={() => setFilter(item)} type="button">
+            <button
+              key={item}
+              type="button"
+              className="filter-chip"
+              aria-pressed={filter === item}
+              onClick={() => setFilter(item)}
+            >
               {item}
+              <span className="filter-count">{counts[item] ?? 0}</span>
             </button>
           ))}
         </div>
         <label className="search-box">
-          <Search size={17} aria-hidden="true" />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects or technologies" aria-label="Search projects or technologies" />
+          <Search size={16} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by name or technology"
+            aria-label="Search projects by name or technology"
+          />
+          {query && (
+            <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label="Clear search">
+              <X size={14} aria-hidden="true" />
+            </button>
+          )}
         </label>
       </div>
 
-      <div className="project-grid">
-        {visibleProjects.map((project, index) => (
-          <article className="project-card" key={project.slug}>
-            <div className="project-card-top">
-              <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-              <span className="project-role">{project.role}</span>
-            </div>
-            <p className="project-category">{project.category}</p>
-            <h3>{project.name}</h3>
-            <p className="project-summary">{project.summary}</p>
-            <div className="tag-list">
-              {project.stack.slice(0, 4).map((tech) => <span className="tag" key={tech}>{tech}</span>)}
-              {project.stack.length > 4 && <span className="tag muted">+{project.stack.length - 4}</span>}
-            </div>
-            <Link className="project-link" href={`/projects/${project.slug}`}>
-              View case study <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </article>
-        ))}
-      </div>
-      {visibleProjects.length === 0 && <p className="empty-state">No projects match that search. Try another keyword or filter.</p>}
-    </section>
+      <p className="sr-only" role="status" aria-live="polite">
+        {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"} shown
+      </p>
+
+      <motion.ul className="project-grid" layout>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visibleProjects.map((project) => (
+            <motion.li
+              key={project.slug}
+              layout
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link className="project-card" href={`/projects/${project.slug}`}>
+                <div className="project-card-top">
+                  <span className="project-category">{project.category}</span>
+                  <span className={`role-badge ${roleTone[project.role] ?? ""}`}>{project.role}</span>
+                </div>
+                <h3>{project.name}</h3>
+                <p className="project-summary">{project.summary}</p>
+                <div className="tag-list">
+                  {project.stack.slice(0, 4).map((tech) => (
+                    <span className="tag" key={tech}>{tech}</span>
+                  ))}
+                  {project.stack.length > 4 && <span className="tag tag-muted">+{project.stack.length - 4}</span>}
+                </div>
+                <span className="project-link">
+                  Read case study <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
+
+      {visibleProjects.length === 0 && (
+        <div className="empty-state">
+          <p>No projects match “{query.trim()}”{filter !== "All" ? ` in ${filter}` : ""}.</p>
+          <button type="button" className="button button-ghost button-sm" onClick={resetFilters}>
+            Show all projects
+          </button>
+        </div>
+      )}
+    </>
   );
 }

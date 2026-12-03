@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import { projects } from "@/data/projects";
+import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) return { title: "Project not found" };
-  return { title: `${project.name} | Taher Ahmad`, description: project.summary };
+  const title = `${project.name} | Taher Ahmad`;
+  return {
+    title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title,
+      description: project.summary,
+      type: "article",
+      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: site.portrait.alt }],
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -26,8 +38,11 @@ export default async function ProjectPage({ params }: Props) {
     <main className="case-page">
       <header className="site-header case-header">
         <Link href="/" className="wordmark">TA<span>.</span></Link>
-        <Link href="/#work" className="back-link"><ArrowLeft size={16} /> All projects</Link>
-        <a className="header-link" href="https://github.com/taherahmadDev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
+        <Link href="/#work" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
+        <div className="header-actions">
+          <a className="header-link" href={site.cvPath} target="_blank" rel="noopener" aria-label="Open CV (PDF)">CV <FileText size={15} aria-hidden="true" /></a>
+          <a className="header-link" href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
       </header>
       <article className="case-content">
         <p className="eyebrow">SELECTED WORK / CASE STUDY</p>
