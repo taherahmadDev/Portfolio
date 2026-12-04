@@ -20,6 +20,7 @@ export const site = {
   linkedinUrl: "https://www.linkedin.com/in/taher-ahmad-72787396/",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "taherahmad20@gmail.com",
   gaId: process.env.NEXT_PUBLIC_GA_ID?.trim() || undefined,
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() || undefined,
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined,
   keywords: [
     "Taher Ahmad",
