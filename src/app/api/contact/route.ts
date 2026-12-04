@@ -122,6 +122,7 @@ export async function POST(request: Request) {
 
   if (resendKey) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
+    const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || site.contactEmail;
     const subject = `Portfolio message from ${cleanName}`;
     const sentAtUtc = new Date().toUTCString();
     const text = `Name: ${cleanName}\nEmail: ${cleanEmail}\nSent: ${sentAtUtc}\nWebsite: ${site.url}\n\n${cleanMessage}`;
@@ -152,8 +153,8 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           from: fromEmail,
-          to: [site.contactEmail],
-          reply_to: [cleanEmail],
+          to: [toEmail],
+          reply_to: cleanEmail,
           subject,
           text,
           html,
@@ -165,12 +166,17 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true }, { status: 200 });
       }
 
-      console.error(`Contact email delivery failed via Resend with status ${response.status}`);
+      const errData = (await response.json().catch(() => null)) as { name?: string } | null;
+      console.error(`Contact email delivery failed via Resend (status=${response.status}, code=${errData?.name ?? "unknown"})`);
+      const errorMessage =
+        process.env.NODE_ENV !== "production" && response.status === 403
+          ? "Resend rejected the recipient (403): onboarding@resend.dev can only send to the exact email address your Resend account is registered with. Create your Resend key under taherahmad20@gmail.com, set CONTACT_TO_EMAIL in .env.local, or verify a custom domain in Resend."
+          : "Unable to send email right now. Please use the email draft or WhatsApp option below.";
       return NextResponse.json(
         {
           ok: false,
           code: "DELIVERY_FAILED",
-          error: "Unable to send email right now. Please use the email draft or WhatsApp option below.",
+          error: errorMessage,
         },
         { status: 502 },
       );
