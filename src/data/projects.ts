@@ -3,6 +3,9 @@ export type Project = {
   name: string;
   category: string;
   role: string;
+  roleBadge?: string;
+  roleDetail?: string;
+  teamCollaboration?: boolean;
   summary: string;
   overview: string;
   contribution: string[];
@@ -10,6 +13,35 @@ export type Project = {
   architecture: string;
   scopeNote: string;
 };
+
+export type WebsiteShowcaseCategory = {
+  title: string;
+  scope: string;
+  detail: string;
+};
+
+export const websiteShowcaseCategories: WebsiteShowcaseCategory[] = [
+  {
+    title: "Corporate & Business Websites",
+    scope: "UI/UX Design · Full Builds",
+    detail: "Custom company profiles, service showcases, and bilingual Arabic/English websites built from Figma to production.",
+  },
+  {
+    title: "University & OJS Portals (15+)",
+    scope: "Team Lead · Optimization",
+    detail: "Institutional sites and academic journal portals led with a five-member team, raising performance from 85% to 95% and SEO from 80% to 90%.",
+  },
+  {
+    title: "Real-Estate & Landing Pages",
+    scope: "Campaigns · Lead Generation",
+    detail: "Property showcase sites and focused marketing landing pages designed for clarity, mobile responsiveness, and inquiries.",
+  },
+  {
+    title: "Commercial & Custom Platforms",
+    scope: "35+ Sites · Hosting & Ops",
+    detail: "End-to-end delivery across e-commerce, educational portals, and client websites including domains, DNS, SSL, and maintenance.",
+  },
+];
 
 export const projects: Project[] = [
   {
@@ -45,6 +77,26 @@ export const projects: Project[] = [
     stack: ["ASP.NET Core", "C#", "SQL Server", "Entity Framework Core", "REST APIs"],
     architecture: "Multi-project .NET solution organized around web, data, and shared application concerns.",
     scopeNote: "Project description intentionally excludes customer, insurer, policy, and operational data. It does not claim a completed production deployment."
+  },
+  {
+    slug: "misbar-erp",
+    name: "Misbar ERP",
+    category: "Enterprise ERP Platform",
+    role: "Frontend Development",
+    roleBadge: "Frontend · Team",
+    roleDetail: "Frontend Developer (Working with Team)",
+    teamCollaboration: true,
+    summary: "Modular enterprise ERP frontend built within a cross-functional team across Sales, Purchase, Accounting, POS, Inventory, and Administration.",
+    overview: "Developed at Misbar Tech as a Frontend Developer collaborating closely with backend engineers, designers, and product stakeholders. Misbar ERP unifies core business modules—Sales, Purchase, Accounting, POS, POS Management, Inventory, and Administration—inside a modular Next.js and TypeScript web application.",
+    contribution: [
+      "Built modular ERP interfaces using Next.js, React, and TypeScript across Sales, Purchase, Accounting, POS, Inventory, and Administration modules.",
+      "Translated Figma prototypes into reusable operational dashboards, data views, and multi-step business forms with client-side validation.",
+      "Integrated frontend workflows with REST APIs in collaboration with the backend and product team.",
+      "Standardized shared UI components and implementation patterns across modules to improve consistency and maintainability."
+    ],
+    stack: ["Next.js", "React", "TypeScript", "REST APIs", "Figma", "Modular UI"],
+    architecture: "Domain-modular Next.js and TypeScript frontend sharing reusable form, dashboard, validation, and API integration layers.",
+    scopeNote: "Developed as a Frontend Developer working within the Misbar Tech team. Backend services, database architecture, and broader platform modules were delivered collaboratively across the team."
   },
   {
     slug: "safrni",
@@ -129,5 +181,24 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "TypeScript", "Frappe React SDK", "Frappe", "Socket.IO", "Yarn"],
     architecture: "React frontend served through a Frappe application, with feature modules, shared components, and a dedicated Frappe integration layer.",
     scopeNote: "Role is limited to frontend development. The Frappe backend and ongoing modules are not attributed as completed individual work."
+  },
+  {
+    slug: "websites-design-development",
+    name: "Website Design & Programming",
+    category: "Custom Websites, Portals & Landing Pages",
+    role: "Full Development",
+    roleBadge: "Design & Code",
+    roleDetail: "Web Designer & Full-Stack Developer",
+    summary: "End-to-end UI/UX design, frontend programming, and deployment across 35+ business, institutional, academic, and real-estate websites.",
+    overview: "Alongside enterprise web applications, I have designed, programmed, and launched more than 35 websites and institutional portals—spanning corporate and commercial sites, 15+ university websites and OJS academic journal portals, real-estate showcase and campaign landing pages, and public-sector web initiatives.",
+    contribution: [
+      "Designed custom visual layouts and responsive UI systems from wireframe and Figma concepts to production HTML, CSS, JavaScript, React, and Next.js code.",
+      "Built bilingual Arabic (RTL) and English (LTR) websites tailored for corporate, educational, real-estate, and commercial organizations.",
+      "Led web portal standards across 15+ university websites and OJS journal platforms, improving web performance scores from 85% to 95% and technical SEO from 80% to 90%.",
+      "Managed end-to-end production delivery including hosting, domain configuration, DNS, SSL certificates, migrations, backups, and ongoing maintenance."
+    ],
+    stack: ["UI/UX Design", "Figma", "Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress / OJS", "Technical SEO", "Hosting & SSL"],
+    architecture: "Responsive, SEO-structured web builds ranging from static and CMS-driven institutional portals to custom Next.js and REST-backed websites with full RTL/LTR localization.",
+    scopeNote: "Represents a multi-year portfolio of client, freelance, and institutional website engagements rather than a single codebase. University portal work was delivered while leading a five-member web development team."
   }
 ];

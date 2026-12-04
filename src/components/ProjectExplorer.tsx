@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
+import { trackPortfolioEvent } from "@/lib/analytics";
 
 const filters = ["All", "Full Development", "Frontend Development", "Team Contribution"] as const;
 type Filter = (typeof filters)[number];
@@ -15,22 +16,42 @@ const roleTone: Record<string, string> = {
   "Team Contribution": "tone-team",
 };
 
+function matchesFilter(project: Project, activeFilter: Filter): boolean {
+  if (activeFilter === "All") return true;
+  if (activeFilter === "Team Contribution") {
+    return project.role === "Team Contribution" || Boolean(project.teamCollaboration);
+  }
+  return project.role === activeFilter;
+}
+
 export function ProjectExplorer() {
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
 
   const counts = useMemo(() => {
-    const result: Record<string, number> = { All: projects.length };
-    for (const project of projects) result[project.role] = (result[project.role] ?? 0) + 1;
+    const result: Record<string, number> = {};
+    for (const item of filters) {
+      result[item] = projects.filter((project) => matchesFilter(project, item)).length;
+    }
     return result;
   }, []);
 
   const visibleProjects = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return projects.filter((project) => {
-      const matchesRole = filter === "All" || project.role === filter;
-      const searchable = [project.name, project.category, project.summary, ...project.stack].join(" ").toLowerCase();
-      return matchesRole && (!normalized || searchable.includes(normalized));
+      const searchable = [
+        project.name,
+        project.category,
+        project.role,
+        project.roleBadge,
+        project.roleDetail,
+        project.summary,
+        ...project.stack,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return matchesFilter(project, filter) && (!normalized || searchable.includes(normalized));
     });
   }, [filter, query]);
 
@@ -49,7 +70,10 @@ export function ProjectExplorer() {
               type="button"
               className="filter-chip"
               aria-pressed={filter === item}
-              onClick={() => setFilter(item)}
+                            onClick={() => {
+                setFilter(item);
+                trackPortfolioEvent("project_filter", { role: item });
+              }}
             >
               {item}
               <span className="filter-count">{counts[item] ?? 0}</span>
@@ -91,7 +115,7 @@ export function ProjectExplorer() {
               <Link className="project-card" href={`/projects/${project.slug}`}>
                 <div className="project-card-top">
                   <span className="project-category">{project.category}</span>
-                  <span className={`role-badge ${roleTone[project.role] ?? ""}`}>{project.role}</span>
+                  <span className={`role-badge ${roleTone[project.role] ?? ""}`}>{project.roleBadge ?? project.role}</span>
                 </div>
                 <h3>{project.name}</h3>
                 <p className="project-summary">{project.summary}</p>

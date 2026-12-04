@@ -1,6 +1,6 @@
 # Taher Ahmad — Portfolio
 
-A responsive personal portfolio built with Next.js, TypeScript, and the App Router. The site presents seven selected case studies across full-stack development, frontend engineering, and team-based product work.
+A responsive personal portfolio built with Next.js, TypeScript, and the App Router. The site presents nine selected case studies across full-stack development, frontend engineering, website design & programming, and team-based product work (including Misbar ERP).
 
 ## Stack
 
@@ -30,12 +30,16 @@ npm run build
 
 ## Configuration
 
-Copy `.env.example` to `.env.local` if you want to configure the public site URL or add a confirmed contact email.
+Copy `.env.example` to `.env.local` if you want to customize public site URL, contact email, analytics, or search verification.
 
 | Variable | Required | Purpose | Example |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical URL used for metadata, sitemap, and robots. Falls back to Vercel's production URL, then `http://localhost:3000`. | `https://your-domain.com` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | When set, a `mailto:` link is shown in the contact section. | `name@example.com` |
+| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical URL used for metadata, Open Graph, sitemap, robots, and JSON-LD. Falls back to Vercel's production URL, then `https://taherahmad.vercel.app`. | `https://taherahmad.vercel.app` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Overrides the default public contact email (`taherahmad20@gmail.com`). | `name@example.com` |
+| `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 Measurement ID loaded via `@next/third-parties/google`. | `G-XXXXXXXXXX` |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag token. | `your-verification-token` |
+
+Vercel Web Analytics and Speed Insights are built in via `@vercel/analytics` and `@vercel/speed-insights`. Enable both in your Vercel project dashboard after deploying.
 
 ## Assets
 

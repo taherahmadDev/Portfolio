@@ -1,17 +1,25 @@
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Download, Github, Globe, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { ContactBox } from "@/components/ContactBox";
 import { HeroInspector } from "@/components/HeroInspector";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { education, experience, skillGroups } from "@/data/experience";
+import { websiteShowcaseCategories } from "@/data/projects";
 import { heroFacts, site } from "@/data/site";
+import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
       <main id="main">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildHomeJsonLd()) }}
+        />
         {/* Hero */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
@@ -35,6 +43,12 @@ export default function Home() {
                   Download CV <Download size={17} aria-hidden="true" />
                 </a>
                 <div className="hero-social">
+                  <a className="icon-button" href={`mailto:${site.contactEmail}`} aria-label={`Email ${site.contactEmail}`}>
+                    <Mail size={18} aria-hidden="true" />
+                  </a>
+                  <a className="icon-button" href={site.whatsapp.url} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${site.whatsapp.display}`}>
+                    <MessageCircle size={18} aria-hidden="true" />
+                  </a>
                   <a className="icon-button" href={site.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
                     <Linkedin size={18} aria-hidden="true" />
                   </a>
@@ -69,6 +83,27 @@ export default function Home() {
               </p>
             </Reveal>
             <ProjectExplorer />
+
+            <Reveal className="web-showcase">
+              <div className="web-showcase-head">
+                <div>
+                  <p className="eyebrow"><Globe size={13} aria-hidden="true" /> Web Design &amp; Programming</p>
+                  <h3>35+ custom websites &amp; institutional portals designed and shipped.</h3>
+                </div>
+                <Link className="text-link" href="/projects/websites-design-development">
+                  View website design case study <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="web-showcase-grid">
+                {websiteShowcaseCategories.map((item) => (
+                  <article className="web-showcase-card" key={item.title}>
+                    <span className="web-showcase-scope">{item.scope}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -155,38 +190,60 @@ export default function Home() {
         <section className="section contact" id="contact" aria-labelledby="contact-title">
           <div className="container">
             <Reveal className="contact-card">
-              <div>
-                <p className="eyebrow">Contact</p>
-                <h2 id="contact-title">Hiring for a front-end role, or planning a project?</h2>
-                <p className="contact-lead">
-                  {site.contactEmail
-                    ? "Email is the fastest way to reach me. I'm also on LinkedIn and GitHub."
-                    : "LinkedIn is the fastest way to reach me. The CV has my full experience and contact details."}
-                </p>
-              </div>
-              <div className="contact-actions">
-                {site.contactEmail ? (
-                  <a className="button button-primary button-lg" href={`mailto:${site.contactEmail}`}>
-                    <Mail size={18} aria-hidden="true" /> {site.contactEmail}
-                  </a>
-                ) : (
-                  <a className="button button-primary button-lg" href={site.linkedinUrl} target="_blank" rel="noreferrer">
-                    <Linkedin size={18} aria-hidden="true" /> Message me on LinkedIn
-                  </a>
-                )}
-                <div className="contact-secondary">
-                  {site.contactEmail && (
+              <div className="contact-grid">
+                <div className="contact-info">
+                  <p className="eyebrow">Contact</p>
+                  <h2 id="contact-title">Let&apos;s talk about your project or team.</h2>
+                  <p className="contact-lead">
+                    Reach out directly via email, WhatsApp, or phone—or send a quick note using the contact box.
+                  </p>
+
+                  <ul className="contact-channels">
+                    <li>
+                      <a href={`mailto:${site.contactEmail}`} className="channel-item">
+                        <Mail size={18} aria-hidden="true" />
+                        <span>
+                          <small>Email</small>
+                          <strong>{site.contactEmail}</strong>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href={site.whatsapp.url} target="_blank" rel="noreferrer" className="channel-item">
+                        <MessageCircle size={18} aria-hidden="true" />
+                        <span>
+                          <small>WhatsApp</small>
+                          <strong>{site.whatsapp.display}</strong>
+                        </span>
+                      </a>
+                    </li>
+                    {site.phones.map((phone) => (
+                      <li key={phone.tel}>
+                        <a href={phone.tel} className="channel-item">
+                          <Phone size={18} aria-hidden="true" />
+                          <span>
+                            <small>{phone.label}</small>
+                            <strong>{phone.display}</strong>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="contact-secondary">
                     <a className="button button-ghost" href={site.linkedinUrl} target="_blank" rel="noreferrer">
                       <Linkedin size={17} aria-hidden="true" /> LinkedIn
                     </a>
-                  )}
-                  <a className="button button-ghost" href={site.githubUrl} target="_blank" rel="noreferrer">
-                    <Github size={17} aria-hidden="true" /> GitHub
-                  </a>
-                  <a className="button button-ghost" href={site.cvPath} download>
-                    <Download size={17} aria-hidden="true" /> Download CV
-                  </a>
+                    <a className="button button-ghost" href={site.githubUrl} target="_blank" rel="noreferrer">
+                      <Github size={17} aria-hidden="true" /> GitHub
+                    </a>
+                    <a className="button button-ghost" href={site.cvPath} download>
+                      <Download size={17} aria-hidden="true" /> Download CV
+                    </a>
+                  </div>
                 </div>
+
+                <ContactBox />
               </div>
             </Reveal>
           </div>

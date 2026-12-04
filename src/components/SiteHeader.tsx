@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { navLinks, site } from "@/data/site";
+import { trackPortfolioEvent } from "@/lib/analytics";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -60,7 +61,12 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <ThemeToggle />
-          <a className="button button-primary button-sm header-cv" href={site.cvPath} download>
+          <a
+            className="button button-primary button-sm header-cv"
+            href={site.cvPath}
+            download
+            onClick={() => trackPortfolioEvent("cv_download", { source: "header" })}
+          >
             Download CV <Download size={15} aria-hidden="true" />
           </a>
           <button
@@ -83,7 +89,15 @@ export function SiteHeader() {
               {label}
             </a>
           ))}
-          <a className="button button-primary" href={site.cvPath} download onClick={() => setOpen(false)}>
+          <a
+            className="button button-primary"
+            href={site.cvPath}
+            download
+            onClick={() => {
+              trackPortfolioEvent("cv_download", { source: "mobile_nav" });
+              setOpen(false);
+            }}
+          >
             Download CV <Download size={16} aria-hidden="true" />
           </a>
         </div>

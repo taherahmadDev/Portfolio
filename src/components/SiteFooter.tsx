@@ -12,6 +12,8 @@ export function SiteFooter() {
         </Link>
         <p className="footer-note">© {new Date().getFullYear()} {site.name} · {site.location}</p>
         <div className="footer-links">
+          <a href={`mailto:${site.contactEmail}`}>Email <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={site.whatsapp.url} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={site.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={site.githubUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href={site.cvPath} target="_blank" rel="noopener">CV (PDF) <ArrowUpRight size={14} aria-hidden="true" /></a>

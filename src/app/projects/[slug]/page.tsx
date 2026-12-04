@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { buildProjectJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,16 +19,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) return { title: "Project not found" };
-  const title = `${project.name} | Taher Ahmad`;
+  const pageTitle = `${project.name} | ${site.name}`;
   return {
-    title,
+    title: project.name,
     description: project.summary,
+    keywords: [...project.stack, project.category, site.name],
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title,
+      title: pageTitle,
       description: project.summary,
+      url: `/projects/${project.slug}`,
       type: "article",
-      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: site.portrait.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: project.summary,
     },
   };
 }
@@ -45,6 +52,10 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <SiteHeader />
       <main id="main" className="case-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildProjectJsonLd(project)) }}
+        />
         <header className="case-hero">
           <div className="container">
             <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -82,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
             <dl className="case-facts">
               <div>
                 <dt>My role</dt>
-                <dd>{project.role}</dd>
+                <dd>{project.roleDetail ?? project.role}</dd>
               </div>
               <div>
                 <dt>Project area</dt>
