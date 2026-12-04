@@ -38,6 +38,9 @@ Copy `.env.example` to `.env.local` if you want to customize public site URL, co
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Overrides the default public contact email (`taherahmad20@gmail.com`). | `name@example.com` |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 Measurement ID loaded via `@next/third-parties/google`. | `G-XXXXXXXXXX` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag token. | `your-verification-token` |
+| `RESEND_API_KEY` | Optional (recommended for direct form email) | Server-only secret for sending `/api/contact` messages directly to `taherahmad20@gmail.com` via Resend. | `re_xxxxxxxxx` |
+| `CONTACT_FROM_EMAIL` | Optional | Server-only sender identity used with Resend (defaults to `Portfolio Contact <onboarding@resend.dev>`). | `Taher Portfolio <contact@yourdomain.com>` |
+| `WEB3FORMS_ACCESS_KEY` | Optional | Server-only alternative to `RESEND_API_KEY` for direct `/api/contact` email delivery via Web3Forms. | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
 
 Vercel Web Analytics and Speed Insights are built in via `@vercel/analytics` and `@vercel/speed-insights`. Enable both in your Vercel project dashboard after deploying.
 

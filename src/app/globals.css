@@ -184,6 +184,12 @@ p {
   transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
 }
 
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .button-primary {
   background: var(--accent);
   color: var(--accent-ink);
@@ -1198,6 +1204,12 @@ p {
   line-height: 1.5;
 }
 
+.contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .contact-field {
   display: grid;
   gap: 6px;
@@ -1247,6 +1259,17 @@ p {
   color: var(--clay);
   font-size: 13.5px;
   font-weight: 500;
+}
+
+.contact-alert p {
+  margin: 0;
+}
+
+.contact-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .contact-box-actions {
@@ -1556,6 +1579,15 @@ p {
   to { opacity: 1; }
 }
 
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1685,7 +1717,8 @@ p {
   .web-showcase-grid,
   .skill-grid,
   .credentials,
-  .contact-channels {
+  .contact-channels,
+  .contact-row {
     grid-template-columns: 1fr;
   }
 
