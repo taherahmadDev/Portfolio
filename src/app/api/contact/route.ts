@@ -119,21 +119,26 @@ export async function POST(request: Request) {
   }
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
   if (resendKey) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
     const subject = `Portfolio message from ${cleanName}`;
-    const text = `Name: ${cleanName}\nEmail: ${cleanEmail}\nWebsite: ${site.url}\n\n${cleanMessage}`;
+    const sentAtUtc = new Date().toUTCString();
+    const text = `Name: ${cleanName}\nEmail: ${cleanEmail}\nSent: ${sentAtUtc}\nWebsite: ${site.url}\n\n${cleanMessage}`;
     const escapedName = escapeHtml(cleanName);
     const escapedEmail = escapeHtml(cleanEmail);
     const escapedMessage = escapeHtml(cleanMessage);
+    const escapedSentAt = escapeHtml(sentAtUtc);
+    const replyHref = `mailto:${escapedEmail}?subject=${encodeURIComponent("Re: Portfolio inquiry")}`;
     const html = [
-      `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0e1626;">`,
-      `<h2 style="margin:0 0 12px;">New Portfolio Message</h2>`,
-      `<p style="margin:0 0 6px;"><strong>Name:</strong> ${escapedName}</p>`,
-      `<p style="margin:0 0 16px;"><strong>Email:</strong> <a href="mailto:${escapedEmail}">${escapedEmail}</a></p>`,
-      `<p style="white-space:pre-wrap;margin:0;padding:12px;background:#f4f6f9;border-radius:8px;">${escapedMessage}</p>`,
+      `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0e1626;max-width:600px;margin:0 auto;padding:24px;border:1px solid #dfe4ec;border-radius:14px;background:#ffffff;">`,
+      `<p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2d4fe0;">PORTFOLIO CONTACT · taherahmad.vercel.app</p>`,
+      `<h2 style="margin:0 0 16px;font-size:22px;color:#0e1626;">New message from ${escapedName}</h2>`,
+      `<p style="margin:0 0 6px;font-size:14px;"><strong>Name:</strong> ${escapedName}</p>`,
+      `<p style="margin:0 0 6px;font-size:14px;"><strong>Email:</strong> <a href="mailto:${escapedEmail}" style="color:#2d4fe0;">${escapedEmail}</a></p>`,
+      `<p style="margin:0 0 18px;font-size:13px;color:#586377;"><strong>Sent:</strong> ${escapedSentAt}</p>`,
+      `<div style="white-space:pre-wrap;margin:0 0 22px;padding:16px;background:#f4f6f9;border:1px solid #dfe4ec;border-radius:10px;font-size:15px;color:#0e1626;">${escapedMessage}</div>`,
+      `<a href="${replyHref}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#2d4fe0;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;">Reply to ${escapedName}</a>`,
       `</div>`,
     ].join("");
 
@@ -152,6 +157,7 @@ export async function POST(request: Request) {
           subject,
           text,
           html,
+          tags: [{ name: "source", value: "portfolio_contact" }],
         }),
       });
 
@@ -170,51 +176,6 @@ export async function POST(request: Request) {
       );
     } catch {
       console.error("Contact email delivery request failed via Resend");
-      return NextResponse.json(
-        {
-          ok: false,
-          code: "DELIVERY_FAILED",
-          error: "Unable to send email right now. Please use the email draft or WhatsApp option below.",
-        },
-        { status: 502 },
-      );
-    }
-  }
-
-  if (web3FormsKey) {
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "User-Agent": "taher-ahmad-portfolio/1.0",
-        },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          name: cleanName,
-          email: cleanEmail,
-          replyto: cleanEmail,
-          subject: `Portfolio message from ${cleanName}`,
-          message: cleanMessage,
-        }),
-      });
-
-      if (response.ok) {
-        return NextResponse.json({ ok: true }, { status: 200 });
-      }
-
-      console.error(`Contact email delivery failed via Web3Forms with status ${response.status}`);
-      return NextResponse.json(
-        {
-          ok: false,
-          code: "DELIVERY_FAILED",
-          error: "Unable to send email right now. Please use the email draft or WhatsApp option below.",
-        },
-        { status: 502 },
-      );
-    } catch {
-      console.error("Contact email delivery request failed via Web3Forms");
       return NextResponse.json(
         {
           ok: false,
