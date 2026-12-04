@@ -123,6 +123,7 @@ export async function POST(request: Request) {
   if (resendKey) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
     const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || site.contactEmail;
+    const templateId = process.env.RESEND_TEMPLATE_ID?.trim();
     const subject = `Portfolio message from ${cleanName}`;
     const sentAtUtc = new Date().toUTCString();
     const text = `Name: ${cleanName}\nEmail: ${cleanEmail}\nSent: ${sentAtUtc}\nWebsite: ${site.url}\n\n${cleanMessage}`;
@@ -143,6 +144,35 @@ export async function POST(request: Request) {
       `</div>`,
     ].join("");
 
+    // Resend rejects payloads that include `html` or `text` alongside `template`.
+    const resendPayload = templateId
+      ? {
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: cleanEmail,
+          subject,
+          template: {
+            id: templateId,
+            variables: {
+              SENDER_NAME: escapedName,
+              SENDER_EMAIL: escapedEmail,
+              MESSAGE_BODY: escapedMessage,
+              SENT_AT: escapedSentAt,
+              SITE_URL: escapeHtml(site.url),
+            },
+          },
+          tags: [{ name: "source", value: "portfolio_contact" }],
+        }
+      : {
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: cleanEmail,
+          subject,
+          text,
+          html,
+          tags: [{ name: "source", value: "portfolio_contact" }],
+        };
+
     try {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -151,15 +181,7 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
           "User-Agent": "taher-ahmad-portfolio/1.0",
         },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: cleanEmail,
-          subject,
-          text,
-          html,
-          tags: [{ name: "source", value: "portfolio_contact" }],
-        }),
+        body: JSON.stringify(resendPayload),
       });
 
       if (response.ok) {
@@ -168,10 +190,16 @@ export async function POST(request: Request) {
 
       const errData = (await response.json().catch(() => null)) as { name?: string } | null;
       console.error(`Contact email delivery failed via Resend (status=${response.status}, code=${errData?.name ?? "unknown"})`);
-      const errorMessage =
-        process.env.NODE_ENV !== "production" && response.status === 403
-          ? "Resend rejected the recipient (403): onboarding@resend.dev can only send to the exact email address your Resend account is registered with. Create your Resend key under taherahmad20@gmail.com, set CONTACT_TO_EMAIL in .env.local, or verify a custom domain in Resend."
-          : "Unable to send email right now. Please use the email draft or WhatsApp option below.";
+      let errorMessage = "Unable to send email right now. Please use the email draft or WhatsApp option below.";
+      if (process.env.NODE_ENV !== "production") {
+        if (response.status === 403) {
+          errorMessage =
+            "Resend rejected the recipient (403): onboarding@resend.dev can only send to the exact email address your Resend account is registered with. Create your Resend key under taherahmad20@gmail.com, set CONTACT_TO_EMAIL in .env.local, or verify a custom domain in Resend.";
+        } else if (templateId && (response.status === 404 || response.status === 422)) {
+          errorMessage =
+            `Resend rejected the template (${response.status}): ensure RESEND_TEMPLATE_ID matches a published template ID or alias in Resend with variables SENDER_NAME, SENDER_EMAIL, MESSAGE_BODY, SENT_AT, and SITE_URL.`;
+        }
+      }
       return NextResponse.json(
         {
           ok: false,

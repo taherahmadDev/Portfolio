@@ -42,6 +42,7 @@ Copy `.env.example` to `.env.local` if you want to customize public site URL, co
 | `RESEND_API_KEY` | Optional (recommended for direct form email) | Server-only secret for sending `/api/contact` messages directly to `taherahmad20@gmail.com` via Resend. | `re_xxxxxxxxx` |
 | `CONTACT_FROM_EMAIL` | Optional | Server-only verified custom-domain sender identity used with Resend (defaults to `Portfolio Contact <onboarding@resend.dev>`). | `Taher Portfolio <contact@yourdomain.com>` |
 | `CONTACT_TO_EMAIL` | Optional | Server-only override for the recipient inbox used by `/api/contact` (defaults to `taherahmad20@gmail.com`). | `name@example.com` |
+| `RESEND_TEMPLATE_ID` | Optional | Server-only published Resend template ID or alias (uses [portfolio-contact-template.html](emails/portfolio-contact-template.html) variables). | `portfolio-contact` |
 
 Vercel Web Analytics and Speed Insights are built in via `@vercel/analytics` and `@vercel/speed-insights`. Enable both in your Vercel project dashboard after deploying.
 
