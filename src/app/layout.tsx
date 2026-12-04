@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { BackToTop } from "@/components/BackToTop";
 import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -104,7 +105,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </noscript>
         )}
         <a className="skip-link" href="#main">Skip to content</a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <BackToTop />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>
