@@ -1,13 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const display = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-schibsted" });
-const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-plex-sans" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-plex-mono" });
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["500"], display: "swap", variable: "--font-plex-arabic", preload: false });
+const display = localFont({
+  src: "./fonts/schibsted-grotesk-latin.woff2",
+  weight: "400 900",
+  display: "swap",
+  variable: "--font-schibsted",
+});
+const body = localFont({
+  src: "./fonts/ibm-plex-sans-latin.woff2",
+  weight: "400 700",
+  display: "swap",
+  variable: "--font-plex-sans",
+});
+const mono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
+const arabic = localFont({
+  src: "./fonts/ibm-plex-sans-arabic-500.woff2",
+  weight: "500",
+  display: "swap",
+  variable: "--font-plex-arabic",
+  preload: false,
+});
 
 // Runs before paint so the saved or system theme is applied without a flash.
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}catch(e){}})();`;
