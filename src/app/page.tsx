@@ -1,97 +1,198 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2, Download, FileText, Layers3, Mail, Workflow } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { HeroInspector } from "@/components/HeroInspector";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
-import { site } from "@/data/site";
-
-const capabilities = [
-  { icon: Code2, title: "Frontend Engineering", text: "Responsive interfaces, component systems, and maintainable React applications." },
-  { icon: Layers3, title: "Full-Stack Development", text: "End-to-end application work with .NET, APIs, databases, and modern web stacks." },
-  { icon: Workflow, title: "Application Architecture", text: "Feature-oriented structure, integration patterns, and practical engineering workflows." },
-];
+import { Reveal } from "@/components/Reveal";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { education, experience, skillGroups } from "@/data/experience";
+import { heroFacts, site } from "@/data/site";
 
 export default function Home() {
   return (
-    <main>
-      <header className="site-header">
-        <Link href="/" className="wordmark" aria-label="Taher Ahmad home">TA<span>.</span></Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div className="header-actions">
-          <a className="header-link" href={site.cvPath} target="_blank" rel="noopener" aria-label="Open CV (PDF)">CV <FileText size={15} aria-hidden="true" /></a>
-          <a className="header-link" href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER · WEB &amp; ENTERPRISE</p>
-          <h1>Building digital products with <span>clarity</span> and purpose.</h1>
-          <p className="hero-description">I&apos;m Taher Ahmad, a developer focused on frontend engineering and full-stack application development. I turn complex requirements into structured, usable software.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#work">Explore selected work <ArrowDown size={17} aria-hidden="true" /></a>
-            <a className="button button-secondary" href={site.cvPath} download>Download CV <Download size={17} aria-hidden="true" /></a>
-            <a className="button button-secondary" href={site.linkedinUrl} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={17} aria-hidden="true" /></a>
+    <>
+      <SiteHeader />
+      <main id="main">
+        {/* Hero */}
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="hero-eyebrow">
+                <span className="status-dot" aria-hidden="true" />
+                {site.role} · Mukalla, Yemen
+              </p>
+              <h1 id="hero-title">
+                I turn complex business systems into interfaces people <em>actually use</em>.
+              </h1>
+              <p className="hero-lead">
+                Front-end developer and technical consultant building React and Next.js applications for ERP, POS,
+                education, and public-sector platforms, and the APIs behind them when a project needs it.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#work">
+                  View selected work <ArrowDown size={17} aria-hidden="true" />
+                </a>
+                <a className="button button-ghost" href={site.cvPath} download>
+                  Download CV <Download size={17} aria-hidden="true" />
+                </a>
+                <div className="hero-social">
+                  <a className="icon-button" href={site.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+                    <Linkedin size={18} aria-hidden="true" />
+                  </a>
+                  <a className="icon-button" href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+                    <Github size={18} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <dl className="hero-facts">
+                {heroFacts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <HeroInspector />
           </div>
-          <div className="hero-meta"><span>Based in Yemen</span><span className="meta-divider" /><span>Frontend · Full Stack</span></div>
-        </div>
-        <div className="hero-art">
-          <div className="art-orbit orbit-one" aria-hidden="true" /><div className="art-orbit orbit-two" aria-hidden="true" />
-          <div className="portrait-frame">
-            <Image
-              className="portrait"
-              src={site.portrait.src}
-              alt={site.portrait.alt}
-              width={site.portrait.width}
-              height={site.portrait.height}
-              sizes="(max-width: 650px) 200px, 280px"
-              preload
-            />
+        </section>
+
+        {/* Work */}
+        <section className="section" id="work" aria-labelledby="work-title">
+          <div className="container">
+            <Reveal className="section-head">
+              <div>
+                <p className="eyebrow">Selected work</p>
+                <h2 id="work-title">Case studies from enterprise, product, and team work.</h2>
+              </div>
+              <p className="section-intro">
+                Each case study states my exact role, so you can see what I built myself and what I contributed to as part of a team.
+              </p>
+            </Reveal>
+            <ProjectExplorer />
           </div>
-          <div className="art-label label-top" aria-hidden="true">BUILD / 01</div><div className="art-label label-bottom" aria-hidden="true">THINK · SHIP · REFINE</div>
-          <div className="art-cross cross-one" aria-hidden="true" /><div className="art-cross cross-two" aria-hidden="true" />
-        </div>
-        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
-      </section>
+        </section>
 
-      <section className="about-section section-wrap" id="about">
-        <div className="section-kicker"><span>01</span> / ABOUT</div>
-        <div className="about-content">
-          <h2>Engineering thoughtful experiences, from interface to infrastructure.</h2>
-          <p>My work spans modern frontend applications and full-stack systems. I enjoy shaping clear interfaces, connecting them to reliable APIs, and organizing codebases so teams can build and maintain products with confidence.</p>
-          <div className="capability-grid">
-            {capabilities.map(({ icon: Icon, title, text }) => (
-              <article className="capability" key={title}><Icon size={21} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>
-            ))}
+        {/* Experience */}
+        <section className="section section-alt" id="experience" aria-labelledby="experience-title">
+          <div className="container">
+            <Reveal className="section-head">
+              <div>
+                <p className="eyebrow">Experience</p>
+                <h2 id="experience-title">Building for the web since 2011.</h2>
+              </div>
+              <a className="text-link" href={site.cvPath} target="_blank" rel="noopener">
+                Full history in the CV <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </Reveal>
+            <ol className="timeline">
+              {experience.map((item) => (
+                <li key={`${item.company}-${item.role}`}>
+                  <Reveal className="timeline-item">
+                    <div className="timeline-meta">
+                      <span className="timeline-period">{item.period}</span>
+                      <span className="timeline-location">{item.location}</span>
+                    </div>
+                    <div className="timeline-body">
+                      <h3>
+                        {item.role}
+                        {item.current && <span className="current-badge">Current</span>}
+                      </h3>
+                      <p className="timeline-company">{item.company}</p>
+                      <ul>
+                        {item.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="section-wrap"><ProjectExplorer /></div>
-
-      <section className="contact-section section-wrap" id="contact">
-        <div className="section-kicker"><span>03</span> / CONTACT</div>
-        <div className="contact-content">
-          <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
-          <h2>Let&apos;s build something <span>meaningful.</span></h2>
-          <p className="contact-description">
-            For professional conversations and project inquiries, {site.contactEmail ? "email me or connect" : "connect"} through LinkedIn or GitHub. My full experience is in the CV.
-          </p>
-          <div className="contact-links">
-            {site.contactEmail && (
-              <a href={`mailto:${site.contactEmail}`}><Mail size={18} aria-hidden="true" /> {site.contactEmail}</a>
-            )}
-            <a href={site.linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a href={site.githubUrl} target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a href={site.cvPath} download><Download size={18} aria-hidden="true" /> Download CV</a>
+        {/* Toolkit */}
+        <section className="section" id="toolkit" aria-labelledby="toolkit-title">
+          <div className="container">
+            <Reveal className="section-head">
+              <div>
+                <p className="eyebrow">Toolkit</p>
+                <h2 id="toolkit-title">From the interface to the database.</h2>
+              </div>
+              <p className="section-intro">
+                Front-end is where I go deepest. I also build REST APIs and data models with NestJS and ASP.NET Core, and I handle hosting and deployment for the projects I run.
+              </p>
+            </Reveal>
+            <div className="skill-grid">
+              {skillGroups.map((group, index) => (
+                <Reveal className="skill-card" key={group.title} delay={index * 0.06}>
+                  <h3>{group.title}</h3>
+                  <ul className="tag-list">
+                    {group.items.map((item) => (
+                      <li className="tag" key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <dl className="credentials">
+                {education.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>
+                      <strong>{item.value}</strong>
+                      <span>{item.detail}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="site-footer"><Link href="/" className="wordmark">TA<span>.</span></Link><span>© {new Date().getFullYear()} Taher Ahmad</span><span>Designed &amp; built with Next.js</span></footer>
-    </main>
+        {/* Contact */}
+        <section className="section contact" id="contact" aria-labelledby="contact-title">
+          <div className="container">
+            <Reveal className="contact-card">
+              <div>
+                <p className="eyebrow">Contact</p>
+                <h2 id="contact-title">Hiring for a front-end role, or planning a project?</h2>
+                <p className="contact-lead">
+                  {site.contactEmail
+                    ? "Email is the fastest way to reach me. I'm also on LinkedIn and GitHub."
+                    : "LinkedIn is the fastest way to reach me. The CV has my full experience and contact details."}
+                </p>
+              </div>
+              <div className="contact-actions">
+                {site.contactEmail ? (
+                  <a className="button button-primary button-lg" href={`mailto:${site.contactEmail}`}>
+                    <Mail size={18} aria-hidden="true" /> {site.contactEmail}
+                  </a>
+                ) : (
+                  <a className="button button-primary button-lg" href={site.linkedinUrl} target="_blank" rel="noreferrer">
+                    <Linkedin size={18} aria-hidden="true" /> Message me on LinkedIn
+                  </a>
+                )}
+                <div className="contact-secondary">
+                  {site.contactEmail && (
+                    <a className="button button-ghost" href={site.linkedinUrl} target="_blank" rel="noreferrer">
+                      <Linkedin size={17} aria-hidden="true" /> LinkedIn
+                    </a>
+                  )}
+                  <a className="button button-ghost" href={site.githubUrl} target="_blank" rel="noreferrer">
+                    <Github size={17} aria-hidden="true" /> GitHub
+                  </a>
+                  <a className="button button-ghost" href={site.cvPath} download>
+                    <Download size={17} aria-hidden="true" /> Download CV
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

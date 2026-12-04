@@ -1,5 +1,23 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function NotFound() {
-  return <main className="not-found"><p className="eyebrow">404 / NOT FOUND</p><h1>This page isn&apos;t here.</h1><Link href="/" className="button button-primary">Return home</Link></main>;
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="not-found">
+        <div className="container">
+          <p className="eyebrow">404 · Page not found</p>
+          <h1>This page doesn&apos;t exist.</h1>
+          <p className="case-lead">The link may be outdated. The case studies and CV are on the home page.</p>
+          <Link href="/" className="button button-primary">
+            <ArrowLeft size={17} aria-hidden="true" /> Back to home
+          </Link>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
